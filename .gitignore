@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets and local data
+.env
+.streamlit/secrets.toml
+var/
+*.db
+*.sqlite3
+uploads/
+
+# Raw downloads used by training/build_datasets.py
+data/raw/
