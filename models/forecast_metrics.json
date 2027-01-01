@@ -1,0 +1,537 @@
+{
+  "target": "monthly rainfall total (mm)",
+  "horizon_months": 12,
+  "selection_years": [
+    2016,
+    2019
+  ],
+  "test_years": [
+    2020,
+    2025
+  ],
+  "interval": "80% empirical error quantiles",
+  "overall_test": {
+    "Seasonal naive": {
+      "mae": 59.119,
+      "rmse": 101.339,
+      "r2": 0.561
+    },
+    "Monthly average (all years)": {
+      "mae": 43.611,
+      "rmse": 78.669,
+      "r2": 0.736
+    },
+    "Moving average (last 5 years)": {
+      "mae": 45.768,
+      "rmse": 80.941,
+      "r2": 0.72
+    },
+    "Exponential smoothing": {
+      "mae": 43.997,
+      "rmse": 77.739,
+      "r2": 0.742
+    },
+    "Seasonal ARIMA": {
+      "mae": 43.957,
+      "rmse": 80.325,
+      "r2": 0.724
+    },
+    "Random forest": {
+      "mae": 46.595,
+      "rmse": 82.058,
+      "r2": 0.712
+    }
+  },
+  "cities": {
+    "Ahmedabad": {
+      "method": "Monthly average (all years)",
+      "validation_mae": {
+        "Seasonal naive": 86.28,
+        "Monthly average (all years)": 53.25,
+        "Moving average (last 5 years)": 65.69,
+        "Exponential smoothing": 56.16,
+        "Seasonal ARIMA": 60.34,
+        "Random forest": 61.25
+      },
+      "test": {
+        "mae": 48.22,
+        "rmse": 95.104,
+        "r2": 0.615
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 70.96,
+          "rmse": 134.752,
+          "r2": 0.228
+        },
+        "Monthly average (all years)": {
+          "mae": 48.22,
+          "rmse": 95.104,
+          "r2": 0.615
+        },
+        "Moving average (last 5 years)": {
+          "mae": 53.442,
+          "rmse": 104.163,
+          "r2": 0.539
+        },
+        "Exponential smoothing": {
+          "mae": 49.063,
+          "rmse": 95.16,
+          "r2": 0.615
+        },
+        "Seasonal ARIMA": {
+          "mae": 49.555,
+          "rmse": 99.508,
+          "r2": 0.579
+        },
+        "Random forest": {
+          "mae": 52.203,
+          "rmse": 98.483,
+          "r2": 0.588
+        }
+      },
+      "interval_coverage": 0.694
+    },
+    "Bengaluru": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 60.49,
+        "Monthly average (all years)": 37.73,
+        "Moving average (last 5 years)": 40.71,
+        "Exponential smoothing": 37.73,
+        "Seasonal ARIMA": 37.59,
+        "Random forest": 41.77
+      },
+      "test": {
+        "mae": 38.552,
+        "rmse": 61.308,
+        "r2": 0.49
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 55.328,
+          "rmse": 80.501,
+          "r2": 0.12
+        },
+        "Monthly average (all years)": {
+          "mae": 37.994,
+          "rmse": 59.445,
+          "r2": 0.52
+        },
+        "Moving average (last 5 years)": {
+          "mae": 41.669,
+          "rmse": 64.306,
+          "r2": 0.438
+        },
+        "Exponential smoothing": {
+          "mae": 39.173,
+          "rmse": 59.421,
+          "r2": 0.521
+        },
+        "Seasonal ARIMA": {
+          "mae": 38.552,
+          "rmse": 61.308,
+          "r2": 0.49
+        },
+        "Random forest": {
+          "mae": 40.394,
+          "rmse": 63.053,
+          "r2": 0.46
+        }
+      },
+      "interval_coverage": 0.806
+    },
+    "Chennai": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 79.23,
+        "Monthly average (all years)": 47.68,
+        "Moving average (last 5 years)": 53.97,
+        "Exponential smoothing": 47.68,
+        "Seasonal ARIMA": 47.53,
+        "Random forest": 51.31
+      },
+      "test": {
+        "mae": 56.282,
+        "rmse": 100.316,
+        "r2": 0.458
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 63.49,
+          "rmse": 108.012,
+          "r2": 0.372
+        },
+        "Monthly average (all years)": {
+          "mae": 55.619,
+          "rmse": 98.755,
+          "r2": 0.475
+        },
+        "Moving average (last 5 years)": {
+          "mae": 50.923,
+          "rmse": 94.884,
+          "r2": 0.515
+        },
+        "Exponential smoothing": {
+          "mae": 53.371,
+          "rmse": 92.961,
+          "r2": 0.534
+        },
+        "Seasonal ARIMA": {
+          "mae": 56.282,
+          "rmse": 100.316,
+          "r2": 0.458
+        },
+        "Random forest": {
+          "mae": 54.909,
+          "rmse": 95.314,
+          "r2": 0.511
+        }
+      },
+      "interval_coverage": 0.722
+    },
+    "Delhi": {
+      "method": "Monthly average (all years)",
+      "validation_mae": {
+        "Seasonal naive": 34.98,
+        "Monthly average (all years)": 25.84,
+        "Moving average (last 5 years)": 27.73,
+        "Exponential smoothing": 25.84,
+        "Seasonal ARIMA": 28.25,
+        "Random forest": 31.89
+      },
+      "test": {
+        "mae": 34.258,
+        "rmse": 55.0,
+        "r2": 0.604
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 46.451,
+          "rmse": 71.785,
+          "r2": 0.326
+        },
+        "Monthly average (all years)": {
+          "mae": 34.258,
+          "rmse": 55.0,
+          "r2": 0.604
+        },
+        "Moving average (last 5 years)": {
+          "mae": 36.624,
+          "rmse": 57.229,
+          "r2": 0.572
+        },
+        "Exponential smoothing": {
+          "mae": 34.257,
+          "rmse": 55.0,
+          "r2": 0.604
+        },
+        "Seasonal ARIMA": {
+          "mae": 34.701,
+          "rmse": 57.027,
+          "r2": 0.575
+        },
+        "Random forest": {
+          "mae": 37.985,
+          "rmse": 58.428,
+          "r2": 0.553
+        }
+      },
+      "interval_coverage": 0.653
+    },
+    "Hyderabad": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 40.04,
+        "Monthly average (all years)": 28.45,
+        "Moving average (last 5 years)": 31.27,
+        "Exponential smoothing": 28.45,
+        "Seasonal ARIMA": 27.78,
+        "Random forest": 30.47
+      },
+      "test": {
+        "mae": 38.33,
+        "rmse": 58.548,
+        "r2": 0.634
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 42.654,
+          "rmse": 68.059,
+          "r2": 0.506
+        },
+        "Monthly average (all years)": {
+          "mae": 37.464,
+          "rmse": 55.875,
+          "r2": 0.667
+        },
+        "Moving average (last 5 years)": {
+          "mae": 38.542,
+          "rmse": 56.976,
+          "r2": 0.654
+        },
+        "Exponential smoothing": {
+          "mae": 37.902,
+          "rmse": 55.987,
+          "r2": 0.666
+        },
+        "Seasonal ARIMA": {
+          "mae": 38.33,
+          "rmse": 58.548,
+          "r2": 0.634
+        },
+        "Random forest": {
+          "mae": 37.759,
+          "rmse": 57.242,
+          "r2": 0.65
+        }
+      },
+      "interval_coverage": 0.681
+    },
+    "Jaipur": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 28.73,
+        "Monthly average (all years)": 26.79,
+        "Moving average (last 5 years)": 27.17,
+        "Exponential smoothing": 27.01,
+        "Seasonal ARIMA": 26.72,
+        "Random forest": 29.51
+      },
+      "test": {
+        "mae": 25.775,
+        "rmse": 44.856,
+        "r2": 0.683
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 38.66,
+          "rmse": 65.701,
+          "r2": 0.32
+        },
+        "Monthly average (all years)": {
+          "mae": 25.987,
+          "rmse": 43.644,
+          "r2": 0.7
+        },
+        "Moving average (last 5 years)": {
+          "mae": 27.626,
+          "rmse": 45.201,
+          "r2": 0.678
+        },
+        "Exponential smoothing": {
+          "mae": 27.81,
+          "rmse": 43.384,
+          "r2": 0.703
+        },
+        "Seasonal ARIMA": {
+          "mae": 25.775,
+          "rmse": 44.856,
+          "r2": 0.683
+        },
+        "Random forest": {
+          "mae": 26.818,
+          "rmse": 45.087,
+          "r2": 0.68
+        }
+      },
+      "interval_coverage": 0.681
+    },
+    "Kolkata": {
+      "method": "Monthly average (all years)",
+      "validation_mae": {
+        "Seasonal naive": 96.68,
+        "Monthly average (all years)": 53.3,
+        "Moving average (last 5 years)": 56.99,
+        "Exponential smoothing": 53.3,
+        "Seasonal ARIMA": 54.52,
+        "Random forest": 53.96
+      },
+      "test": {
+        "mae": 48.297,
+        "rmse": 70.896,
+        "r2": 0.789
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 65.236,
+          "rmse": 86.105,
+          "r2": 0.689
+        },
+        "Monthly average (all years)": {
+          "mae": 48.297,
+          "rmse": 70.896,
+          "r2": 0.789
+        },
+        "Moving average (last 5 years)": {
+          "mae": 49.979,
+          "rmse": 68.963,
+          "r2": 0.801
+        },
+        "Exponential smoothing": {
+          "mae": 47.754,
+          "rmse": 69.185,
+          "r2": 0.799
+        },
+        "Seasonal ARIMA": {
+          "mae": 50.108,
+          "rmse": 73.639,
+          "r2": 0.773
+        },
+        "Random forest": {
+          "mae": 51.681,
+          "rmse": 72.044,
+          "r2": 0.783
+        }
+      },
+      "interval_coverage": 0.736
+    },
+    "Lucknow": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 47.13,
+        "Monthly average (all years)": 38.63,
+        "Moving average (last 5 years)": 39.93,
+        "Exponential smoothing": 38.63,
+        "Seasonal ARIMA": 36.8,
+        "Random forest": 37.03
+      },
+      "test": {
+        "mae": 38.342,
+        "rmse": 61.17,
+        "r2": 0.725
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 57.265,
+          "rmse": 90.887,
+          "r2": 0.394
+        },
+        "Monthly average (all years)": {
+          "mae": 38.881,
+          "rmse": 59.081,
+          "r2": 0.744
+        },
+        "Moving average (last 5 years)": {
+          "mae": 45.226,
+          "rmse": 69.359,
+          "r2": 0.647
+        },
+        "Exponential smoothing": {
+          "mae": 38.881,
+          "rmse": 59.081,
+          "r2": 0.744
+        },
+        "Seasonal ARIMA": {
+          "mae": 38.342,
+          "rmse": 61.17,
+          "r2": 0.725
+        },
+        "Random forest": {
+          "mae": 42.764,
+          "rmse": 65.277,
+          "r2": 0.687
+        }
+      },
+      "interval_coverage": 0.681
+    },
+    "Mumbai": {
+      "method": "Random forest",
+      "validation_mae": {
+        "Seasonal naive": 102.65,
+        "Monthly average (all years)": 60.3,
+        "Moving average (last 5 years)": 65.7,
+        "Exponential smoothing": 60.3,
+        "Seasonal ARIMA": 63.74,
+        "Random forest": 58.52
+      },
+      "test": {
+        "mae": 79.103,
+        "rmse": 146.669,
+        "r2": 0.76
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 97.247,
+          "rmse": 169.548,
+          "r2": 0.679
+        },
+        "Monthly average (all years)": {
+          "mae": 74.003,
+          "rmse": 138.598,
+          "r2": 0.785
+        },
+        "Moving average (last 5 years)": {
+          "mae": 75.305,
+          "rmse": 137.991,
+          "r2": 0.787
+        },
+        "Exponential smoothing": {
+          "mae": 76.353,
+          "rmse": 138.182,
+          "r2": 0.787
+        },
+        "Seasonal ARIMA": {
+          "mae": 72.884,
+          "rmse": 138.126,
+          "r2": 0.787
+        },
+        "Random forest": {
+          "mae": 79.103,
+          "rmse": 146.669,
+          "r2": 0.76
+        }
+      },
+      "interval_coverage": 0.583
+    },
+    "Pune": {
+      "method": "Seasonal ARIMA",
+      "validation_mae": {
+        "Seasonal naive": 56.17,
+        "Monthly average (all years)": 39.04,
+        "Moving average (last 5 years)": 39.22,
+        "Exponential smoothing": 39.04,
+        "Seasonal ARIMA": 36.5,
+        "Random forest": 37.89
+      },
+      "test": {
+        "mae": 35.043,
+        "rmse": 62.149,
+        "r2": 0.739
+      },
+      "test_all_methods": {
+        "Seasonal naive": {
+          "mae": 53.896,
+          "rmse": 88.709,
+          "r2": 0.468
+        },
+        "Monthly average (all years)": {
+          "mae": 35.388,
+          "rmse": 61.479,
+          "r2": 0.744
+        },
+        "Moving average (last 5 years)": {
+          "mae": 38.344,
+          "rmse": 65.982,
+          "r2": 0.705
+        },
+        "Exponential smoothing": {
+          "mae": 35.406,
+          "rmse": 61.582,
+          "r2": 0.743
+        },
+        "Seasonal ARIMA": {
+          "mae": 35.043,
+          "rmse": 62.149,
+          "r2": 0.739
+        },
+        "Random forest": {
+          "mae": 42.335,
+          "rmse": 69.922,
+          "r2": 0.669
+        }
+      },
+      "interval_coverage": 0.708
+    }
+  }
+}
