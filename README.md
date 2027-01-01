@@ -4,7 +4,7 @@
 
 FloodGuard brings 26 years of daily rainfall, 57 years of recorded flood events and community waterlogging reports together for ten Indian cities. It estimates flood risk for a given day, explains the estimate, and is open about how often it is wrong.
 
-**Live app:** to be added after deployment
+**Live app:** https://floodguard-urban-flood-intelligence.streamlit.app/
 
 ![FloodGuard home page showing daily rain during the 2015 Chennai floods](docs/screenshots/home.png)
 
