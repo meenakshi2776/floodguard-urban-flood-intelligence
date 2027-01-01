@@ -42,7 +42,7 @@ Heavy rain and poor drainage flood Indian cities every year. Yet a resident, stu
 |---|---|
 | ![Flood risk estimate for Mumbai with contributing factors](docs/screenshots/prediction.png) | ![Mumbai rainfall for 2025](docs/screenshots/rainfall.png) |
 | ![Rainfall forecast with an uncertainty range](docs/screenshots/forecast.png) | ![Chennai, Hyderabad and Mumbai compared](docs/screenshots/compare.png) |
-| ![Form for reporting waterlogging](docs/screenshots/report.png) | |
+| ![Form for reporting waterlogging](docs/screenshots/report.png) | ![Live risk map for 11 July 2022, with Mumbai at High Risk](docs/screenshots/map.png) |
 
 ## Architecture
 
