@@ -1,0 +1,275 @@
+{
+  "model": "XGBoost (monotone)",
+  "target": "IMD-recorded flood or damaging heavy-rain event in the city's district on that day",
+  "train_period": "2000-01-31 to 2019-12-31",
+  "test_period": "2020-01-01 to 2023-12-31",
+  "train_days": 64666,
+  "train_event_days": 627,
+  "test_days": 13970,
+  "test_event_days": 134,
+  "base_rate_test": 0.0096,
+  "validation": {
+    "folds": [
+      "2012-2014",
+      "2015-2017",
+      "2018-2019"
+    ],
+    "scores": {
+      "Logistic Regression": {
+        "average_precision": 0.0592,
+        "roc_auc": 0.9036
+      },
+      "Decision Tree": {
+        "average_precision": 0.0632,
+        "roc_auc": 0.8582
+      },
+      "Random Forest": {
+        "average_precision": 0.0796,
+        "roc_auc": 0.9054
+      },
+      "Gradient Boosting": {
+        "average_precision": 0.0815,
+        "roc_auc": 0.9012
+      },
+      "Gradient Boosting (monotone)": {
+        "average_precision": 0.0784,
+        "roc_auc": 0.8954
+      },
+      "XGBoost": {
+        "average_precision": 0.0825,
+        "roc_auc": 0.9057
+      },
+      "XGBoost (monotone)": {
+        "average_precision": 0.0802,
+        "roc_auc": 0.9062
+      },
+      "Baseline: rain amount": {
+        "average_precision": 0.0522,
+        "roc_auc": 0.8837
+      },
+      "Baseline: city and month": {
+        "average_precision": 0.0219,
+        "roc_auc": 0.764
+      }
+    }
+  },
+  "bands": {
+    "moderate": 0.0109,
+    "high": 0.1619
+  },
+  "test": {
+    "average_precision": 0.0681,
+    "roc_auc": 0.881,
+    "ci95": {
+      "average_precision": [
+        0.0436,
+        0.1138
+      ],
+      "roc_auc": [
+        0.8508,
+        0.9089
+      ]
+    },
+    "brier": 0.0097,
+    "brier_base_rate_only": 0.0095,
+    "mean_predicted": 0.0119,
+    "at_moderate": {
+      "threshold": 0.0109,
+      "accuracy": 0.8177,
+      "precision": 0.0397,
+      "recall": 0.7761,
+      "f1": 0.0755,
+      "confusion": {
+        "tn": 11319,
+        "fp": 2517,
+        "fn": 30,
+        "tp": 104
+      }
+    },
+    "at_high": {
+      "threshold": 0.1619,
+      "accuracy": 0.9768,
+      "precision": 0.0833,
+      "recall": 0.1418,
+      "f1": 0.105,
+      "confusion": {
+        "tn": 13627,
+        "fp": 209,
+        "fn": 115,
+        "tp": 19
+      }
+    }
+  },
+  "test_baselines": {
+    "Baseline: rain amount": {
+      "average_precision": 0.075,
+      "roc_auc": 0.8734
+    },
+    "Baseline: city and month": {
+      "average_precision": 0.0295,
+      "roc_auc": 0.7733
+    }
+  },
+  "test_bands": [
+    {
+      "band": "Low Risk",
+      "days": 11349,
+      "event_days": 30,
+      "event_rate": 0.0026,
+      "mean_predicted": 0.0017
+    },
+    {
+      "band": "Moderate Risk",
+      "days": 2393,
+      "event_days": 85,
+      "event_rate": 0.0355,
+      "mean_predicted": 0.037
+    },
+    {
+      "band": "High Risk",
+      "days": 228,
+      "event_days": 19,
+      "event_rate": 0.0833,
+      "mean_predicted": 0.2545
+    }
+  ],
+  "test_by_city": [
+    {
+      "city": "Ahmedabad",
+      "days": 1461,
+      "event_days": 14,
+      "roc_auc": 0.9612,
+      "flagged_moderate_or_high": 146,
+      "events_flagged": 13
+    },
+    {
+      "city": "Bengaluru",
+      "days": 1278,
+      "event_days": 11,
+      "roc_auc": 0.7762,
+      "flagged_moderate_or_high": 499,
+      "events_flagged": 9
+    },
+    {
+      "city": "Chennai",
+      "days": 1446,
+      "event_days": 3,
+      "roc_auc": 0.8374,
+      "flagged_moderate_or_high": 317,
+      "events_flagged": 2
+    },
+    {
+      "city": "Delhi",
+      "days": 1461,
+      "event_days": 4,
+      "roc_auc": 0.9813,
+      "flagged_moderate_or_high": 106,
+      "events_flagged": 4
+    },
+    {
+      "city": "Hyderabad",
+      "days": 1384,
+      "event_days": 22,
+      "roc_auc": 0.8746,
+      "flagged_moderate_or_high": 180,
+      "events_flagged": 11
+    },
+    {
+      "city": "Jaipur",
+      "days": 1096,
+      "event_days": 2,
+      "roc_auc": 0.9895,
+      "flagged_moderate_or_high": 70,
+      "events_flagged": 2
+    },
+    {
+      "city": "Kolkata",
+      "days": 1461,
+      "event_days": 1,
+      "roc_auc": 0.6541,
+      "flagged_moderate_or_high": 360,
+      "events_flagged": 0
+    },
+    {
+      "city": "Lucknow",
+      "days": 1461,
+      "event_days": 5,
+      "roc_auc": 0.9128,
+      "flagged_moderate_or_high": 175,
+      "events_flagged": 4
+    },
+    {
+      "city": "Mumbai",
+      "days": 1461,
+      "event_days": 20,
+      "roc_auc": 0.9634,
+      "flagged_moderate_or_high": 448,
+      "events_flagged": 20
+    },
+    {
+      "city": "Pune",
+      "days": 1461,
+      "event_days": 52,
+      "roc_auc": 0.851,
+      "flagged_moderate_or_high": 320,
+      "events_flagged": 39
+    }
+  ],
+  "importance": [
+    {
+      "feature": "rain_3d_vs_normal",
+      "label": "3-day rain vs the city's heavy 3-day level",
+      "importance": 0.0217
+    },
+    {
+      "feature": "rain_1d_vs_normal",
+      "label": "Day's rain vs the city's heavy-day level",
+      "importance": 0.0109
+    },
+    {
+      "feature": "rain_3d",
+      "label": "3-day rain (mm)",
+      "importance": 0.0079
+    },
+    {
+      "feature": "event_rate",
+      "label": "City's past event rate (per 1,000 days)",
+      "importance": 0.007
+    },
+    {
+      "feature": "rain_7d",
+      "label": "7-day rain (mm)",
+      "importance": 0.0044
+    },
+    {
+      "feature": "rain_prev_1d",
+      "label": "Rain the day before (mm)",
+      "importance": 0.0041
+    },
+    {
+      "feature": "rain_1d",
+      "label": "Rain on the day (mm)",
+      "importance": 0.0026
+    },
+    {
+      "feature": "wet_spell_days",
+      "label": "Consecutive wet days",
+      "importance": 0.0002
+    },
+    {
+      "feature": "season_sin",
+      "label": "Time of year (sin)",
+      "importance": -0.0055
+    },
+    {
+      "feature": "season_cos",
+      "label": "Time of year (cos)",
+      "importance": -0.0065
+    },
+    {
+      "feature": "rain_30d",
+      "label": "30-day rain (mm)",
+      "importance": -0.0096
+    }
+  ]
+}
