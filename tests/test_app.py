@@ -1,0 +1,81 @@
+"""Run every page in Streamlit's own test harness."""
+import re
+from pathlib import Path
+
+import pytest
+import streamlit as st
+from streamlit.testing.v1 import AppTest
+
+from src import database, ui, weather_api
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = sorted(p.name for p in (ROOT / "app_pages").glob("*.py"))
+
+
+@pytest.fixture(autouse=True)
+def isolated(monkeypatch, tmp_path):
+    """Temporary database, no secrets, no network."""
+    monkeypatch.setattr(database, "DEFAULT_SQLITE", tmp_path / "app.db")
+    for name in ("DATABASE_URL", "ADMIN_PASSWORD_HASH"):
+        monkeypatch.delenv(name, raising=False)
+
+    def offline(*_, **__):
+        raise weather_api.ServiceUnavailable("The service did not respond.")
+
+    monkeypatch.setattr(weather_api, "_get", offline)
+    # Links resolve only when the app starts from app.py; test_page_links checks their targets.
+    monkeypatch.setattr(st, "page_link", lambda *a, **k: None)
+    ui._connect.clear()
+    ui.recent_rain.clear()
+    yield
+    ui._connect.clear()
+
+
+def run(name: str) -> AppTest:
+    at = AppTest.from_file(str(ROOT / "app_pages" / name), default_timeout=90).run()
+    assert not at.exception, at.exception
+    return at
+
+
+def test_entry_point():
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+    assert not at.exception and at.title[0].value == "FloodGuard"
+
+
+@pytest.mark.parametrize("name", PAGES)
+def test_page_loads_offline(name):
+    assert run(name).title
+
+
+def test_page_links_point_to_registered_pages():
+    registered = set(re.findall(r'st\.Page\("(app_pages/[^"]+)"', (ROOT / "app.py").read_text()))
+    assert registered == {f"app_pages/{n}" for n in PAGES}
+    for name in PAGES:
+        assert set(re.findall(r'page_link\("([^"]+)"', (ROOT / "app_pages" / name).read_text())) <= registered
+
+
+def test_offline_live_mode_explains_itself():
+    at = run("2_Flood_Risk_Prediction.py")
+    at.segmented_control[0].set_value("Recent days and forecast").run()
+    assert not at.exception and "did not respond" in at.error[0].value
+
+
+def test_what_if():
+    at = run("2_Flood_Risk_Prediction.py")
+    at.segmented_control[0].set_value("What if it rains…").run()
+    at.number_input[0].set_value(400.0).run()
+    assert not at.exception and not at.error
+
+
+def test_bad_database_url_falls_back(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://nobody:secret@127.0.0.1:1/none")
+    ui._connect.clear()
+    at = run("5_Track_Reports.py")
+    assert any("temporary storage" in e.value for e in at.error)
+    assert not any("secret" in e.value for e in at.error)
+
+
+def test_no_secrets_in_source():
+    for p in [*ROOT.glob("*.py"), *ROOT.glob("src/*.py"), *ROOT.glob("app_pages/*.py"), *ROOT.glob("training/*.py")]:
+        text = p.read_text()
+        assert not re.search(r"postgres(ql)?://\w+:\w+@|(api_key|token|password)\s*=\s*[\"'][^\"']+[\"']", text, re.I), p.name
