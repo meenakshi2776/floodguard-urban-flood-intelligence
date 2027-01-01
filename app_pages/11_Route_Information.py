@@ -40,7 +40,7 @@ def show(start: dict, end: dict, routes: list[dict]) -> None:
 
 ui.page("Route Information", "Compare driving routes and see recent community reports beside them.")
 st.warning("This does not know about current flooding, closures or traffic, and never means a route is safe. Do not drive or walk through floodwater.", icon=":material/warning:")
-with st.form("route"):
+with st.form("route_form"):
     a, b = st.columns(2)
     origin = a.text_input("From", placeholder="Dadar, Mumbai", max_chars=120)
     target = b.text_input("To", placeholder="Andheri, Mumbai", max_chars=120)

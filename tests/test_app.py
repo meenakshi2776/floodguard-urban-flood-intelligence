@@ -79,3 +79,27 @@ def test_no_secrets_in_source():
     for p in [*ROOT.glob("*.py"), *ROOT.glob("src/*.py"), *ROOT.glob("app_pages/*.py"), *ROOT.glob("training/*.py")]:
         text = p.read_text()
         assert not re.search(r"postgres(ql)?://\w+:\w+@|(api_key|token|password)\s*=\s*[\"'][^\"']+[\"']", text, re.I), p.name
+
+
+def test_route_search_shows_routes(monkeypatch):
+    """Submit the form with the services faked; the reply has the shape OSRM returns."""
+    places = {"dadar,Mumbai": (19.018, 72.843), "andheri,mumbai": (19.119, 72.847)}
+    monkeypatch.setattr(weather_api, "geocode", lambda q, limit=5: [{"label": q, "lat": places[q][0], "lon": places[q][1]}])
+    route = {"distance_km": 14.2, "minutes": 21.0, "coords": [[72.843, 19.018], [72.845, 19.07], [72.847, 19.119]]}
+    monkeypatch.setattr(weather_api, "fetch_routes", lambda a, b: [route])
+    ui.find_places.clear()
+    ui.find_routes.clear()
+    at = run("11_Route_Information.py")
+    at.text_input[0].set_value("dadar,Mumbai")
+    at.text_input[1].set_value("andheri,mumbai")
+    at.button[0].click().run()
+    assert not at.exception, at.exception
+    assert at.dataframe[0].value["Distance (km)"].tolist() == [14.2]
+
+
+def test_form_keys_do_not_clash_with_session_state():
+    for name in PAGES:
+        text = (ROOT / "app_pages" / name).read_text()
+        forms = set(re.findall(r'st\.form\("([^"]+)"', text))
+        state = set(re.findall(r'session_state(?:\.get\(|\.pop\(|\[)"([^"]+)"', text))
+        assert not forms & state, (name, forms & state)

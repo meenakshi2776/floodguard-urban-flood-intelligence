@@ -82,7 +82,7 @@ src/
   analytics.py          Summaries behind the charts
   charts.py, ui.py      Plotly figures and Streamlit helpers
 training/               Dataset building, training and evaluation
-tests/                  92 automated tests
+tests/                  94 automated tests
 data/, models/          Datasets, trained model, saved metrics
 docs/                   Architecture, data sources, model card, limitations
 ```
