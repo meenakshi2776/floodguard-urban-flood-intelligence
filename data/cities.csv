@@ -1,0 +1,11 @@
+city,state,latitude,longitude,elevation_m,slope_pct,district,flooded_area_pct,population,mean_flood_duration_days,recorded_events
+Ahmedabad,Gujarat,23.02,72.57,53,0.1,Ahmadabad,4.1,8738876,12.0,52
+Bengaluru,Karnataka,12.97,77.59,914,1.17,Bangalore,0.115,13403998,6.0,128
+Chennai,Tamil Nadu,13.08,80.27,10,0.06,Chennai,3.573,5558758,8.0,58
+Delhi,Delhi,28.61,77.21,217,0.37,New Delhi,0.014,1064852,3.0,43
+Hyderabad,Telangana,17.39,78.49,502,0.81,Hyderabad,0.0,3345250,7.0,40
+Jaipur,Rajasthan,26.91,75.79,430,0.68,Jaipur,0.299,8193632,12.0,47
+Kolkata,West Bengal,22.57,88.36,12,0.11,Kolkata,1.851,2896202,3.0,74
+Lucknow,Uttar Pradesh,26.85,80.95,117,0.36,Lucknow,1.989,5804005,17.0,52
+Mumbai,Maharashtra,19.08,72.88,9,0.11,Mumbai,0.001,2831580,3.0,174
+Pune,Maharashtra,18.52,73.86,562,1.87,Pune,0.012,11979873,2.0,136
