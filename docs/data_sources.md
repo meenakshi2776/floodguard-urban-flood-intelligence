@@ -66,7 +66,7 @@ Elevation and slope are shown in Area Comparison but are **not** model inputs. W
 
 | Service | Used for | Terms | Limits |
 |---|---|---|---|
-| [Open-Meteo](https://open-meteo.com/en/terms) archive, forecast, geocoding | Rainfall since 2026, recent days, 7-day forecast, place search | CC BY 4.0; free API for non-commercial use | Under 10,000 calls a day, 5,000 an hour and 600 a minute **per server address**, which hosted apps share. Results are cached for 1 to 24 hours |
+| [Open-Meteo](https://open-meteo.com/en/terms) archive, forecast, geocoding | Rainfall since 1 January 2026, recent days, 7-day forecast, place search | CC BY 4.0; free API for non-commercial use | Under 10,000 calls a day, 5,000 an hour and 600 a minute **per server address**, which hosted apps share. Results are cached for 1 to 24 hours |
 | [NASA POWER](https://power.larc.nasa.gov/) | Fallback rainfall history in Location Lookup | Free and open | Lags by a few days. Never fed to the risk model |
 | [Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Fallback place search | ODbL 1.0 | Light use only; results cached for a week |
 | [OSRM demo server](https://project-osrm.org/) | Driving routes | ODbL 1.0 data | No uptime promise; ignores traffic and flooding |

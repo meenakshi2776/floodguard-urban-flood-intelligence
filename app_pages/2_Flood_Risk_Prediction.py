@@ -39,11 +39,12 @@ def show(row: pd.Series, context: str) -> None:
 
 
 def past(city: str) -> None:
-    rain = ui.rainfall()
-    d = rain[rain["location"] == city]
+    d, current = ui.rainfall_to_date(city)
     lo, hi = d["date"].min() + pd.Timedelta(days=30), d["date"].max()
     day = pd.Timestamp(st.date_input("Date", dt.date(2021, 7, 17), min_value=lo.date(), max_value=hi.date(), format="DD/MM/YYYY", width=220))
-    row = risk_prediction.score_latest(rain, day, city)
+    if not current:
+        st.info(f"Recent rainfall could not be fetched, so dates stop at {hi:%d %B %Y}. Try again later for newer ones.", icon=":material/cloud_off:")
+    row = risk_prediction.score_latest(d, day, city)
     show(row, f"Estimate for {city} on {day:%d %B %Y}.")
     e = ui.events()
     near = e[(e["city"] == city) & (e["start"] <= day) & (e["end"] >= day)]

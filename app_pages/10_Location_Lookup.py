@@ -40,11 +40,11 @@ def show(p: dict) -> None:
     covered = km <= COVERAGE_KM
     st.header(p["label"].split(",")[0] if "," in p["label"] and not parse_coordinates(p["label"]) else p["label"], anchor=False)
     if covered:
-        rain = ui.rainfall()
-        last = rain.loc[rain["location"] == city, "date"].max()
+        rain = ui.rainfall_to_date(city)[0]
+        last = rain["date"].max()
         row = risk_prediction.score_latest(rain, last, city)
         n = int((ui.events()["city"] == city).sum())
-        ui.risk_card(row["risk"], f"Latest bundled estimate for {city} as a whole ({last:%d %B %Y}), whose centre is {km:.0f} km away. {n} flood events naming the city are on record for 1967–2023.")
+        ui.risk_card(row["risk"], f"Latest estimate for {city} as a whole ({last:%d %B %Y}), whose centre is {km:.0f} km away. {n} flood events naming the city are on record for 1967–2023.")
         st.page_link("app_pages/2_Flood_Risk_Prediction.py", label=f"Estimate another day for {city}", icon=":material/flood:")
     else:
         ui.risk_card(NO_DATA, f"The risk model covers ten cities. The nearest, {city}, is {km:,.0f} km away, too far to borrow its estimate. Rainfall history is shown below.")

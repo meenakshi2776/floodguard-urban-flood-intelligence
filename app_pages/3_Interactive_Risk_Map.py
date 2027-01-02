@@ -11,8 +11,17 @@ from src.weather_api import ServiceUnavailable
 
 
 def scores_for(day: pd.Timestamp) -> pd.DataFrame:
-    s = ui.scored_history()
-    return s[s["date"] == day]
+    """Scores for one past day. Dates after the bundled file are fetched from the archive."""
+    if day <= ui.rainfall()["date"].max():
+        s = ui.scored_history()
+        return s[s["date"] == day]
+    with st.spinner("Getting rainfall for ten cities"):
+        rain = pd.concat([ui.rainfall_to_date(c)[0] for c in ui.cities()["city"]], ignore_index=True)
+    s = risk_prediction.score_days(rain[rain["date"].between(day - pd.Timedelta(days=60), day)]) if (rain["date"] == day).any() else ui.scored_history().iloc[:0]
+    s = s[s["date"] == day]
+    if s.empty:
+        st.info("No rainfall is available for this date yet. The archive runs a few days behind, and its free quota can run out. Pick an earlier date, or choose Latest available day.", icon=":material/cloud_off:")
+    return s
 
 
 def recent_scores(today: dt.date) -> tuple[pd.DataFrame, pd.Timestamp] | None:
@@ -37,7 +46,7 @@ cities = ui.cities()
 a, b, c = st.columns([1.1, 1.4, 1.5])
 mode = a.selectbox("Show", ["A past date", "Latest available day"])
 if mode == "A past date":
-    last = ui.rainfall()["date"].max().date()
+    last = ui.today_ist() - dt.timedelta(days=1)
     day = pd.Timestamp(a.date_input("Date", dt.date(2022, 7, 11), min_value=dt.date(2000, 1, 31), max_value=last, format="DD/MM/YYYY"))
     scored = scores_for(day)
 else:

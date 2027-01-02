@@ -103,3 +103,32 @@ def test_form_keys_do_not_clash_with_session_state():
         forms = set(re.findall(r'st\.form\("([^"]+)"', text))
         state = set(re.findall(r'session_state(?:\.get\(|\.pop\(|\[)"([^"]+)"', text))
         assert not forms & state, (name, forms & state)
+
+
+def test_dates_after_the_bundled_file(monkeypatch):
+    """Past-date pages continue into days fetched from the archive."""
+    import datetime as dt
+
+    import pandas as pd
+
+    monkeypatch.setattr(ui, "today_ist", lambda: dt.date(2026, 8, 1))
+    monkeypatch.setattr(weather_api, "fetch_archive", lambda lat, lon, a, b: pd.DataFrame({"date": pd.date_range(a, b), "rainfall_mm": 12.0}))
+    ui._since_bundle.clear()
+    at = run("2_Flood_Risk_Prediction.py")
+    assert at.date_input[0].max == dt.date(2026, 7, 31)
+    at.date_input[0].set_value(dt.date(2026, 7, 25)).run()
+    assert not at.exception and at.subheader[0].value == "What moved this estimate"
+    at = run("3_Interactive_Risk_Map.py")
+    at.date_input[0].set_value(dt.date(2026, 7, 25)).run()
+    table = at.dataframe[0].value
+    assert not at.exception and len(table) == 10 and (table["Rain that day (mm)"] == 12).all()
+    ui._since_bundle.clear()
+
+
+def test_new_dates_offline_are_explained():
+    ui._since_bundle.clear()
+    at = run("2_Flood_Risk_Prediction.py")
+    assert any("dates stop at 31 December 2025" in i.value for i in at.info)
+    at = run("3_Interactive_Risk_Map.py")
+    at.date_input[0].set_value(at.date_input[0].max).run()
+    assert not at.exception and any("No rainfall is available" in i.value for i in at.info)
